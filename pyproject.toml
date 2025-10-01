@@ -1,0 +1,50 @@
+[tool.poetry]
+name = "wb-seller-batch"
+version = "0.1.0"
+description = "Wildberries seller-type batch checker (Excel summaries) with legal-name extraction, Playwright-based."
+authors = ["Your Name <you@example.com>"]
+license = "MIT"
+readme = "README.md"
+packages = [{ include = "wb_seller_batch", from = "src" }]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+pandas = "^2.2.0"
+openpyxl = "^3.1.0"
+tqdm = "^4.66.0"
+playwright = "^1.45.0"
+
+[tool.poetry.group.dev.dependencies]
+black = "^24.0.0"
+ruff = "^0.6.0"
+mypy = "^1.10.0"
+pytest = "^8.0.0"
+
+[tool.poetry.scripts]
+wb-brand-reports = "wb_seller_batch.app.cli_reports:main"
+wb-batch-country = "wb_seller_batch.app.cli_country:main"
+wb-batch = "wb_seller_batch.app.cli:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+select = ["E","F","I","UP","N","B","W","A"]
+ignore = ["E501"]
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = true
+strict_optional = true
+
+[tool.poetry.group.ai.dependencies]
+google-generativeai = "^0.7.0"
