@@ -1,4 +1,3 @@
-# src/wb_seller_batch/io/outputs.py
 from __future__ import annotations
 from pathlib import Path
 from typing import List, Optional
@@ -20,7 +19,6 @@ def write_outputs_json_csv(rows: List[CardRow], summaries: List[BrandSummary], o
     out_path = out_file or ("wb_batch.json" if output == "json" else "wb_batch.csv")
     Path(out_path).parent.mkdir(parents=True, exist_ok=True)
 
-    # JSON: dataclasses.asdict → возьмёт все поля (в т.ч. user_flow/country_of_origin)
     if output == "json":
         data = {
             "generated_at": datetime.now().isoformat(timespec="seconds"),
@@ -32,7 +30,6 @@ def write_outputs_json_csv(rows: List[CardRow], summaries: List[BrandSummary], o
         logging.info("Saved JSON → %s", out_path)
         return
 
-    # CSV: динамически добавляем столбцы, если есть
     base_header = [
         "brand", "nm_id", "product_url", "seller_url",
         "verdict", "legal_excerpt", "seller_legal",
@@ -70,7 +67,6 @@ def write_excel(summaries: List[BrandSummary], rows: List[CardRow], xlsx_out: st
         return
     Path(xlsx_out).parent.mkdir(parents=True, exist_ok=True)
 
-    # Sheet 1: brands_summary
     df_sum = pd.DataFrame([
         {
             "brand": s.brand,
@@ -84,7 +80,6 @@ def write_excel(summaries: List[BrandSummary], rows: List[CardRow], xlsx_out: st
         for s in summaries
     ])
 
-    # Sheet 2: details (динамические колонки)
     has_user_flow = _has_attr(rows, "user_flow")
     has_country = _has_attr(rows, "country_of_origin")
 

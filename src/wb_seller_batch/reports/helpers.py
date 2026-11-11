@@ -43,7 +43,6 @@ def safe_ratio(n: int, d: int) -> float:
 def pick(a, b):
     return a if clean_str(a) else (b if clean_str(b) else None)
 
-# --- Legal & country normalize ---
 IP_PATTERN = re.compile(r"^\s*ИП\b", re.IGNORECASE)
 LLC_PATTERNS = [
     re.compile(pat, re.IGNORECASE)
@@ -89,7 +88,6 @@ def _as_text(x) -> str:
         return " ".join(str(i) for i in x if i is not None)
     return str(x)
 
-# ---------- Extra helpers used by pipeline/render ----------
 def build_country_sentence(dominant_country: Optional[str]) -> Optional[str]:
     if not dominant_country:
         return None
@@ -145,7 +143,6 @@ def sanitize_pros_for_non_russia(pros: List[str], brand) -> List[str]:
         return out
     return pros
 
-# ------------- Data model for reports -------------
 @dataclass
 class BrandAgg:
     brand: str

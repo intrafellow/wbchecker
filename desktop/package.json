@@ -1,0 +1,43 @@
+{
+  "name": "wbchecker-desktop",
+  "version": "0.1.0",
+  "description": "Desktop UI for wb-seller-batch",
+  "main": "main.js",
+  "author": "intrafellow",
+  "license": "MIT",
+  "scripts": {
+    "dev": "concurrently -k \"npm:watch\" \"npm:start\"",
+    "start": "electron .",
+    "watch": "chokidar 'renderer/**/*' 'styles.css' -c \"echo changed\"",
+    "build": "electron-builder",
+    "pack": "electron-builder --dir",
+    "postinstall": "echo 'postinstall noop'"
+  },
+  "build": {
+    "appId": "com.intrafellow.wbchecker",
+    "productName": "WBChecker",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "styles.css",
+      "assets/**/*",
+      "python/**/*",
+      "!python/__pycache__",
+      "!**/*.map"
+    ],
+    "mac": { "category": "public.app-category.developer-tools" },
+    "linux": { "target": ["AppImage","deb"], "category": "Utility" },
+    "win": { "target": ["nsis"] }
+  },
+  "devDependencies": {
+    "chokidar-cli": "^3.0.0",
+    "concurrently": "^8.0.0",
+    "electron-builder": "^24.0.0"
+  },
+  "dependencies": {
+    "electron": "^31.0.0",
+    "lottie-web": "^5.12.2",
+    "three": "^0.160.0"
+  }
+}

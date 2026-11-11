@@ -1,0 +1,34 @@
+.pw-user/
+.playwright/
+__pycache__/
+*.pyc
+/.venv/
+.eggs/
+dist/
+build/
+*.log
+/.mypy_cache/
+*.xlsx
+*.csv
+*.json
+debug/
+legacy/
+
+# Credentials, local settings and browser profiles
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+node_modules/
+
+# Generated reports and local input/output data
+out/
+output/
+artifacts/
+
+# Desktop application manifests
+!desktop/package.json
+!desktop/package-lock.json
+
+desktop/.venv/

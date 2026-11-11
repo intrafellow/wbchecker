@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' https://ipapi.co https://ipwho.is https://ifconfig.co https://api.ipify.org; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WBChecker</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div id="alerts" class="alert-stack" aria-live="polite" aria-atomic="false"></div>
+
+  <div class="app-shell">
+    <header class="glass header">
+      <div class="logo3d" id="logoCanvas"></div>
+      <h1>WBChecker</h1>
+      <div class="vpn-pill" id="vpnStatus">VPN: неизвестно</div>
+    </header>
+
+    <main class="glass main">
+      <section class="controls">
+        <div class="field">
+          <label>Excel (Batch/Country)</label>
+          <div class="picker">
+            <input id="excel" type="text" placeholder="./brands.xlsx" readonly />
+            <button id="pickExcel" class="btn">Выбрать</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field"><label>Лист</label><input id="sheet" type="text" value="Лист1" /></div>
+          <div class="field"><label>Колонка</label><input id="column" type="text" value="brand" /></div>
+          <div class="field"><label>Samples</label><input id="samples" type="number" value="5" min="1" max="50" /></div>
+          <div class="field inline"><label>Headless</label><input id="headless" type="checkbox" /></div>
+        </div>
+
+        <div class="field">
+          <label>Отчёты (два файла)</label>
+          <div class="picker">
+            <input id="xlsxSeller" type="text" placeholder="wb_summary_wb_agent_1_fix.xlsx" readonly />
+            <button id="pickSeller" class="btn">Выбрать</button>
+          </div>
+          <div class="picker">
+            <input id="xlsxCountry" type="text" placeholder="wb_summary_country.xlsx" readonly />
+            <button id="pickCountry" class="btn">Выбрать</button>
+          </div>
+          <div class="row" style="margin-top:6px;">
+            <button id="btnGeminiKey" class="btn glassy small">Gemini Key</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <button id="btnRun" class="btn primary">Запустить Batch</button>
+          <button id="btnRunCountry" class="btn">Страна → вердикт</button>
+          <button id="btnRunReports" class="btn">Генерировать отчёты</button>
+          <button id="btnKill" class="btn danger">Остановить</button>
+          <button id="btnCheckVpn" class="btn glassy">Проверить VPN/Proxy</button>
+        </div>
+
+        <div class="row">
+          <label class="switch"><input id="blockReports" type="checkbox" checked /><span class="slider"></span></label>
+          <span>Блокировать отчёты при IP=RU</span>
+        </div>
+      </section>
+
+      <section class="status glass">
+        <div class="graffiti-panel" aria-hidden="true">
+          <img src="../assets/graffiti_ha.svg" alt="" class="graffiti-img"/>
+        </div>
+
+        <div id="progressOrb" class="progress-orb hidden" aria-hidden="true">
+          <div class="ring"></div><div class="core"></div><div class="halo"></div>
+        </div>
+
+        <div id="anim" class="lottie-container hidden"></div>
+
+        <div class="logs-toggle"><button class="btn glassy small" id="toggleLogs">Показать логи</button></div>
+        <div id="logsPanel" class="logs hidden"><pre id="log" class="log"></pre></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="geminiModal" class="lgm-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="lgm">
+      <h3>Gemini API Key</h3>
+      <p>Введите ключ (будет сохранён в <code>.env</code> как <strong>GOOGLE_API_KEY</strong> и <strong>GEMINI_API_KEY</strong>):</p>
+      <input id="geminiKey" type="password" placeholder="AIza..." />
+      <div class="lgm-actions">
+        <button id="geminiCancel" class="btn">Отмена</button>
+        <button id="geminiSave" class="btn primary">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/lottie.min.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

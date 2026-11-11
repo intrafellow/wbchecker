@@ -1,4 +1,3 @@
-# src/wb_seller_batch/core/models.py
 from __future__ import annotations
 from dataclasses import dataclass
 from typing import Optional
@@ -12,7 +11,6 @@ class CardRow:
     verdict: str
     legal_excerpt: str
     seller_legal: str
-    # v3.1 extras (optional; заполняются в country-пайплайне)
     user_flow: str = ""
     country_of_origin: str = ""
 

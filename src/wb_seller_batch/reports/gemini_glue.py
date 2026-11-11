@@ -5,7 +5,6 @@ from typing import Dict, Optional
 from .prompts import MODEL_NAME, PROMPT_SITE_EN, PROMPT_INVEST_EN, PROMPT_SUMMARY_EN
 from .helpers import is_russia, rus_legal_display, _as_text, BrandAgg, sanitize_pros_for_non_russia  # type: ignore
 
-# local copies of helpers to avoid circular import for sanitize_pros
 from .helpers import BrandAgg as _BrandAgg
 from .helpers import is_russia as _is_russia
 from .helpers import rus_legal_display as _rus_legal_display

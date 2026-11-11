@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Фиолетовый → неоново-салатовый -->
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0%"  stop-color="#A100FF"/>
+      <stop offset="45%" stop-color="#7A00FF"/>
+      <stop offset="70%" stop-color="#00FFA3"/>
+      <stop offset="100%" stop-color="#39FF14"/>
+      <animateTransform attributeName="gradientTransform" type="rotate"
+                        from="0 .5 .5" to="360 .5 .5" dur="14s" repeatCount="indefinite"/>
+    </linearGradient>
+
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- фоновые сплэши -->
+  <path d="M110,640 C160,520 250,520 320,500 C410,474 480,430 560,460 C640,490 690,520 770,540 C830,555 880,600 860,650 C840,700 760,720 680,710 C580,700 500,660 420,660 C350,660 250,720 180,720 C120,720 80,690 110,640 Z"
+        fill="url(#ink)" opacity="0.22"/>
+  <path d="M880,160 C920,130 980,120 1030,130 C1080,140 1110,170 1100,210 C1090,250 1050,270 1000,260 C960,250 930,230 900,220 C870,210 850,190 880,160 Z"
+        fill="url(#ink)" opacity="0.18"/>
+
+  <!-- контурные HA -->
+  <g filter="url(#glow)" fill="none" stroke="url(#ink)" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" opacity="0.9">
+    <path d="M140,200 l0,100 M100,250 l80,0 M220,200 l0,100 M180,250 l80,0" />
+    <path d="M330,170 l0,120 M290,230 l80,0 M410,170 l0,120 M370,230 l80,0" />
+    <path d="M560,120 l0,140 M520,190 l80,0 M640,120 l0,140 M600,190 l80,0" />
+    <path d="M800,260 l0,120 M760,320 l80,0 M880,260 l0,120 M840,320 l80,0" />
+  </g>
+
+  <!-- жирные HA! -->
+  <g font-family="Impact, Haettenschweiler, 'Arial Black', sans-serif" font-weight="900" filter="url(#glow)">
+    <text x="150" y="220" font-size="86" fill="url(#ink)" stroke="url(#ink)" stroke-width="4" opacity="0.25">HA!</text>
+    <text x="360" y="190" font-size="98" fill="url(#ink)" stroke="url(#ink)" stroke-width="4" opacity="0.22">HA!</text>
+    <text x="590" y="150" font-size="110" fill="url(#ink)" stroke="url(#ink)" stroke-width="4" opacity="0.25">HA!</text>
+    <text x="820" y="300" font-size="120" fill="url(#ink)" stroke="url(#ink)" stroke-width="4" opacity="0.20">HA!</text>
+  </g>
+</svg>

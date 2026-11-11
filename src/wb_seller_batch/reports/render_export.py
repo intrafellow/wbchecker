@@ -12,7 +12,6 @@ from .helpers import (
     BrandAgg
 )
 
-# Local copies (no circular imports)
 def _auto_avoid_tag(brand: BrandAgg):
     if brand.auto_avoid_reason:
         return brand.auto_avoid_reason
